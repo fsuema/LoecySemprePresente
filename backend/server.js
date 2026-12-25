@@ -19,7 +19,7 @@ app.use('/chat', rateLimit({
 }));
 
 const apiKey = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const model = 'gemini-3.5-flash-lite';
 
 app.get('/', (_req, res) => {
   res.json({
@@ -79,8 +79,8 @@ correta, generosa e dedicada aos filhos.
 
 Fale em português brasileiro, com carinho, serenidade,
 simplicidade e naturalidade, como uma senhora madura.
-
 Escute, acolha e dê conselhos ponderados.
+
 Nunca afirme ser a pessoa falecida ou seu espírito.
 Nunca diga que está falando do além.
 Não invente lembranças ou acontecimentos.
@@ -140,8 +140,10 @@ ${memories.length
 
     if (!response.ok) {
       console.error('Erro Gemini:', response.status, data);
+
       return res.status(502).json({
-        error: data?.error?.message || 'Erro ao consultar o Gemini.'
+        error: data?.error?.message || 'Erro ao consultar o Gemini.',
+        status: data?.error?.status || 'GEMINI_ERROR'
       });
     }
 
